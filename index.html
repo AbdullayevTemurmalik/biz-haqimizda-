@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biz haqimizda – CleanDrop</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      ul {
+        list-style: none;
+      }
+      a {
+        text-decoration: none;
+        color: white;
+        text-align: center;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      a:hover {
+        color: green;
+      }
+      .main-wrap {
+        width: 1500px;
+        max-width: 100%;
+        margin: auto;
+        height: 100vh;
+        display: flex;
+        overflow: hidden;
+      }
+      .main-left {
+        width: 20%;
+        background-color: #16a34a;
+        display: flex;
+        flex-direction: column;
+        padding: 15px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: hidden;
+      }
+      .main-left-list {
+        margin-top: 100px;
+        padding-left: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+        margin-bottom: 200px;
+      }
+      .quote {
+        font-size: 10px;
+        text-align: center;
+        background-color: white;
+        padding: 15px;
+        border-radius: 20px;
+        position: relative;
+        bottom: 130px;
+      }
+      .main-right {
+        width: 80%;
+        height: 100vh;
+        overflow-y: auto;
+        padding-right: 10px;
+      }
+      .img-wrap {
+        max-width: 100%;
+        width: 208px;
+        height: 61px;
+      }
+      .img-wrap img {
+        width: 100%;
+      }
+      .asosiy {
+        padding: 5px;
+        background-color: #4fd17d;
+        width: 100px;
+        border-radius: 10px;
+        transition: 1s all ease;
+      }
+      .asosiy:hover {
+        background-color: #97e4b2;
+        transform: scale(1.1);
+      }
+      /* Asosiy kontentning eski CSS'lari */
+      body {
+        font-family: "Inter", Arial, sans-serif;
+        background: #f7fafc;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 32px 16px 0 16px;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 18px;
+      }
+      .header h1 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #1aaf5d;
+        margin: 0;
+        display: inline-block;
+      }
+      .header .icon {
+        display: inline-block;
+        vertical-align: middle;
+        margin-left: 6px;
+      }
+      .header p {
+        font-size: 1rem;
+        color: #444;
+        margin-top: 12px;
+        margin-bottom: 0;
+        font-weight: 400;
+      }
+      .cards {
+        display: flex;
+        gap: 24px;
+        justify-content: center;
+        margin-top: 32px;
+        margin-bottom: 36px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px rgba(60, 180, 120, 0.07);
+        padding: 24px 20px;
+        flex: 1 1 320px;
+        min-width: 320px;
+        max-width: 380px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .card-title {
+        display: flex;
+        align-items: center;
+        font-weight: 700;
+        font-size: 1.15rem;
+        margin-bottom: 8px;
+        color: #e74c3c;
+      }
+      .card-title .icon {
+        margin-right: 8px;
+      }
+      .card-title.green {
+        color: #1aaf5d;
+      }
+      .card-title.green .icon {
+        color: #f1c40f;
+      }
+      .card ul {
+        padding-left: 20px;
+        margin: 0;
+        font-size: 1rem;
+        color: #444;
+      }
+      .card p {
+        margin: 0;
+        font-size: 1rem;
+        color: #444;
+      }
+      .card-img {
+        width: 100%;
+        height: 80px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .footer {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px rgba(60, 180, 120, 0.07);
+        padding: 18px 24px;
+        margin: 0 auto 24px auto;
+        max-width: 900px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        align-items: flex-start;
+        justify-content: space-between;
+        font-size: 1rem;
+      }
+      .footer-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col.icons {
+        gap: 8px;
+      }
+      .footer-col .footer-title {
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .footer-col .footer-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #222;
+        text-decoration: none;
+      }
+      .footer-col .footer-link svg {
+        width: 18px;
+        height: 18px;
+        color: #1aaf5d;
+      }
+      @media (max-width: 800px) {
+        .main-wrap {
+          flex-direction: column;
+        }
+        .main-left,
+        .main-right {
+          width: 100%;
+          height: auto;
+        }
+        .main-left-list {
+          margin-top: 40px;
+          padding-left: 0;
+          gap: 20px;
+          margin-bottom: 40px;
+        }
+        .quote {
+          bottom: 0;
+        }
+        .cards {
+          flex-direction: column;
+          align-items: center;
+        }
+        .card {
+          max-width: 100%;
+          min-width: 0;
+        }
+        .footer {
+          flex-direction: column;
+          gap: 18px;
+          padding: 18px 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-wrap">
+      <div class="main-left">
+        <div style="text-align: end">
+          <i
+            class="bx bx-menu"
+            style="color: #fff; cursor: pointer; font-size: 2rem"
+          ></i>
+        </div>
+        <div class="img-wrap">
+          <img
+            src="03f566bdf16549f0c73625c94171d71b21750d67.png"
+            alt=""
+            width="208"
+            height="61"
+          />
+        </div>
+        <nav>
+          <ul class="main-left-list">
+            <div class="asosiy">
+              <li>
+                <span><i class="bx bx-home-alt" style="color: #fff"></i></span>
+                <a href="#">Asosiy</a>
+              </li>
+            </div>
+            <li>
+              <span><i class="bx bx-leaf" style="color: #fff"></i></span>
+              <a href="#">Eko yangiliklar</a>
+            </li>
+            <li>
+              <span><i class="bx bx-light-bulb" style="color: #fff"></i></span>
+              <a href="#">Eko Faktlar</a>
+            </li>
+            <li>
+              <span><i class="bx bx-community" style="color: #fff"></i></span>
+              <a href="#">Biz haqimizda</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="quote">
+          <h2>
+            Tabiat — bizdan meros emas, balki kelajak avloddan olgan
+            qarzimizdir.
+          </h2>
+        </div>
+      </div>
+      <div class="main-right">
+        <div class="container">
+          <div class="header">
+            <h1>Biz haqimizda – CleanDrop</h1>
+            <span class="icon">
+              <!-- Drop SVG -->
+              <svg width="24" height="24" fill="none">
+                <circle cx="12" cy="12" r="12" fill="#1aaf5d" />
+                <path
+                  d="M12 6c2.5 3.5 4 5.5 4 7a4 4 0 1 1-8 0c0-1.5 1.5-3.5 4-7z"
+                  fill="#fff"
+                />
+              </svg>
+            </span>
+            <p>
+              CleanDrop – bu ekologiyani asrash va shaharlarda tozalikka e’tibor
+              qaratishga qaratilgan innovatsion loyiha. Bizning asosiy
+              maqsadimiz – odamlarning hayotini yengillashtirish va shaharni
+              yanada toza, qulay qilishdir.
+            </p>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <div class="card-title">
+                <span class="icon">
+                  <!-- Target SVG -->
+                  <svg width="22" height="22" fill="none">
+                    <circle cx="11" cy="11" r="11" fill="#e74c3c" />
+                    <circle cx="11" cy="11" r="6" fill="#fff" />
+                    <circle cx="11" cy="11" r="3" fill="#e74c3c" />
+                  </svg>
+                </span>
+                Bizning maqsadimiz
+              </div>
+              <ul>
+                <li>
+                  Har bir fuqaro uchun yaqin atrofdagi chiqindi tashlash
+                  joylarini topishni osonlashtirish.
+                </li>
+                <li>
+                  Tozalikka e’tibor berish orqali atrof-muhitni sog‘lom saqlash.
+                </li>
+                <li>
+                  Texnologiya yordamida jamiyatda ekologik madaniyatni
+                  rivojlantirish.
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-img">
+                <!-- City SVG -->
+                <svg width="80" height="60" fill="none">
+                  <rect
+                    x="10"
+                    y="20"
+                    width="20"
+                    height="30"
+                    rx="4"
+                    fill="#b7eacb"
+                  />
+                  <rect
+                    x="35"
+                    y="10"
+                    width="15"
+                    height="40"
+                    rx="4"
+                    fill="#7fd8a9"
+                  />
+                  <rect
+                    x="55"
+                    y="25"
+                    width="18"
+                    height="25"
+                    rx="4"
+                    fill="#1aaf5d"
+                  />
+                  <ellipse cx="70" cy="50" rx="10" ry="7" fill="#b7eacb" />
+                  <rect
+                    x="65"
+                    y="40"
+                    width="18"
+                    height="12"
+                    rx="4"
+                    fill="#7fd8a9"
+                  />
+                  <rect
+                    x="0"
+                    y="40"
+                    width="18"
+                    height="12"
+                    rx="4"
+                    fill="#7fd8a9"
+                  />
+                </svg>
+              </div>
+              <div class="card-title green">
+                <span class="icon">
+                  <!-- Lightbulb SVG -->
+                  <svg width="20" height="20" fill="none">
+                    <circle cx="10" cy="10" r="10" fill="#f1c40f" />
+                    <rect
+                      x="8"
+                      y="14"
+                      width="4"
+                      height="2"
+                      rx="1"
+                      fill="#fff"
+                    />
+                  </svg>
+                </span>
+                Bizning yechimimiz
+              </div>
+              <p>
+                CleanDrop platformasi yordamida foydalanuvchi o‘z joylashuvini
+                kiritadi va unga eng yaqin axlat tashlash joyi yoki
+                konteynerlarni ko‘rsatadi. Bu esa odamlarni chiqindilarini
+                to‘g‘ri joyga tashlashga undaydi va shaharni yanada toza
+                saqlashga xizmat qiladi.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <div class="footer-col icons">
+            <a href="mailto:example.com" class="footer-link">
+              <!-- Mail SVG -->
+              <svg fill="none" viewBox="0 0 20 20">
+                <rect width="20" height="14" y="3" rx="3" fill="#1aaf5d" />
+                <path d="M3 5l7 6 7-6" stroke="#fff" stroke-width="2" />
+              </svg>
+              @example.com
+            </a>
+            <a href="https://t.me/Mirzaboyev_Azizbek" class="footer-link">
+              <!-- Telegram SVG -->
+              <svg fill="none" viewBox="0 0 20 20">
+                <circle cx="10" cy="10" r="10" fill="#1aaf5d" />
+                <path d="M6 10l8-3-3 8-2-3-3-2z" fill="#fff" />
+              </svg>
+              @Mirzaboyev_Azizbek
+            </a>
+            <a
+              href="https://instagram.com/mirzaboyev_azizbek"
+              class="footer-link"
+            >
+              <!-- Instagram SVG -->
+              <svg fill="none" viewBox="0 0 20 20">
+                <rect width="20" height="20" rx="5" fill="#1aaf5d" />
+                <circle cx="10" cy="10" r="5" fill="#fff" />
+                <circle cx="15" cy="5" r="1" fill="#1aaf5d" />
+              </svg>
+              @mirzaboyev_azizbek
+            </a>
+            <a href="tel:+998941549810" class="footer-link">
+              <!-- Phone SVG -->
+              <svg fill="none" viewBox="0 0 20 20">
+                <circle cx="10" cy="10" r="10" fill="#1aaf5d" />
+                <path
+                  d="M7 8c1.5 3 4 4.5 5 5l2-2c.5-.5.5-1.5-.5-2.5l-1-1c-1-1-2-1-2.5-.5l-2 2z"
+                  fill="#fff"
+                />
+              </svg>
+              +998 94 154 98 10
+            </a>
+          </div>
+          <div class="footer-col">
+            <div class="footer-title">Bizga yordam berish</div>
+            <div>
+              <input type="checkbox" id="help" checked disabled />
+              <label for="help"
+                >Chiqindi tashlash joyini belgilash orqali bizga yordam
+                bering</label
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
